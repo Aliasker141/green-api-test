@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREEN-API Client - Тестовое задание</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- ЛЕВАЯ ЧАСТЬ: Ввод данных и Кнопки -->
+    <div class="left-panel">
+        <div class="input-group">
+            <h2>Настройки инстанса</h2>
+            <label for="idInstance">idInstance</label>
+            <input type="text" id="idInstance" placeholder="Например: 1101000001">
+            
+            <label for="apiTokenInstance">apiTokenInstance</label>
+            <input type="text" id="apiTokenInstance" placeholder="Вставьте ваш токен">
+        </div>
+
+        <!-- Группа методов 1 -->
+        <div class="method-block">
+            <h2>Статус и Настройки</h2>
+            <button onclick="getSettings()">getSettings</button>
+            <button style="margin-top: 5px;" onclick="getStateInstance()">getStateInstance</button>
+        </div>
+
+        <!-- Группа методов 2 -->
+        <div class="method-block">
+            <h2>Отправка сообщений</h2>
+            <input type="text" id="chatIdMessage" placeholder="Получатель (например: 79991234567@c.us)">
+            <input type="text" id="messageText" placeholder="Текст сообщения">
+            <button onclick="sendMessage()">sendMessage</button>
+        </div>
+
+        <!-- Группа методов 3 -->
+        <div class="method-block">
+            <h2>Отправка файлов</h2>
+            <input type="text" id="chatIdFile" placeholder="Получатель (например: 79991234567@c.us)">
+            <input type="text" id="fileUrl" placeholder="Ссылка на файл (URL)">
+            <input type="text" id="fileName" placeholder="Имя файла (с расширением, например: pic.jpg)">
+            <button onclick="sendFileByUrl()">sendFileByUrl</button>
+        </div>
+    </div>
+
+    <!-- ПРАВАЯ ЧАСТЬ: Вывод ответа (Отдельное поле только для чтения) -->
+    <div class="right-panel">
+        <div class="response-header">
+            <h2>Ответ от API</h2>
+            <button class="clear-btn" onclick="clearResponse()">Очистить</button>
+        </div>
+        <textarea id="responseOutput" readonly placeholder="Здесь будет отображен JSON ответ от серверов GREEN-API..."></textarea>
+    </div>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
